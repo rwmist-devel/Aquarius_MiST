@@ -1,0 +1,9 @@
+[submodule "Aquarius_MISTer"]
+	path = Aquarius_MISTer
+	url = https://github.com/teiram/Aquarius_MISTer.git
+[submodule "T80"]
+	path = T80
+	url = https://github.com/teiram/T80.git
+[submodule "mist-modules"]
+	path = mist-modules
+	url = https://github.com/teiram/mist-modules.git
