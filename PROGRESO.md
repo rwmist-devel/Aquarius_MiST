@@ -27,3 +27,9 @@ mist-modules@d239442.
 
 ## Pendiente
 - Pruebas en placa (SDRAM, HDMI, Quick Disk y CP/M).
+
+## 22/12/2026: versión 0.8 de Calypso (commit 44ba3b7)
+- rtl/video.v: VSync de 3 líneas (224-226) en vez de 15 (225-239): algunos monitores no
+  daban imagen; la imagen queda además mejor centrada. Afecta a VGA y HDMI.
+- Compila y cumple en las 4 placas: MiST 7.856 LE, setup 1,61 / hold 0,15 ns; SiDi 7.906,
+  1,21 / 0,14; SiDi128 9.227, 0,99 / 0,14; Poseidon 7.967, 1,59 / 0,04. RBF 20261222.

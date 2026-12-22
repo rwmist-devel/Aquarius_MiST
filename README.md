@@ -8,7 +8,7 @@ of the MiST family.
 
 It is the Calypso core by Manuel Teira
 ([teiram/calypso-ports](https://github.com/teiram/calypso-ports/tree/master/aquarius),
-version 0.7), from the [MiSTer core](https://github.com/MiSTer-devel/Aquarius_MISTer). The
+version 0.8), from the [MiSTer core](https://github.com/MiSTer-devel/Aquarius_MISTer). The
 MiST and the SiDi already had an Aquarius core, the one of Sebastien Delestaing (2016); this
 one adds the Aquarius II, the Quick Disk and CP/M.
 
@@ -37,8 +37,8 @@ Compiles and meets timing on the four boards (MiST with Quartus 13.1, the others
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Logic elements | 7,915 (32 %) | 7,896 (35 %) | 9,217 (8 %) | 7,961 (5 %) |
-| Worst setup / hold | 1.12 / 0.14 ns | 1.23 / 0.12 ns | 1.21 / 0.12 ns | 1.66 / 0.06 ns |
+| Logic elements | 7,856 (32 %) | 7,906 (35 %) | 9,227 (8 %) | 7,967 (5 %) |
+| Worst setup / hold | 1.61 / 0.15 ns | 1.21 / 0.14 ns | 0.99 / 0.14 ns | 1.59 / 0.04 ns |
 
 Not tested on the boards yet: reports are welcome. The `.rbf` files are in `releases/`.
 
