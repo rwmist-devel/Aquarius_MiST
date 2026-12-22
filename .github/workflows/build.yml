@@ -28,7 +28,7 @@ permissions:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  CORE: sharpmz700
+  CORE: aquarius
 
 jobs:
   build:
