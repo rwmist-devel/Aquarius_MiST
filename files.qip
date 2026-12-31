@@ -3,6 +3,7 @@
 # each .qsf. The original core is the submodule Aquarius_MISTer (teiram's fork).
 set_global_assignment -name QIP_FILE [file join $::quartus(qip_path) T80/T80.qip]
 set_global_assignment -name QIP_FILE [file join $::quartus(qip_path) mist-modules/mist.qip]
+set_global_assignment -name VERILOG_FILE [file join $::quartus(qip_path) rtl/user_io_sd.v]
 set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) Aquarius_MISTer/rtl/main_rom.vhd]
 set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) Aquarius_MISTer/rtl/char_rom.vhd]
 set_global_assignment -name VHDL_FILE [file join $::quartus(qip_path) Aquarius_MISTer/rtl/gen_dpram.vhd]

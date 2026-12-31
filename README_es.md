@@ -38,8 +38,9 @@ Compila y cumple tiempos en las cuatro placas (MiST con Quartus 13.1, las demás
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Elementos lógicos | 7.856 (32 %) | 7.906 (35 %) | 9.227 (8 %) | 7.967 (5 %) |
-| Peor setup / hold | 1,61 / 0,15 ns | 1,21 / 0,14 ns | 0,99 / 0,14 ns | 1,59 / 0,04 ns |
+| Elementos lógicos | 7.948 (32 %) | 7.968 (36 %) | 9.283 (8 %) | 8.014 (5 %) |
+| Bloques de memoria M9K | 33 de 66 | 33 de 66 | 52 de 432 | 33 de 720 |
+| Peor setup / hold | 1,32 / 0,12 ns | 1,16 / 0,11 ns | 1,08 / 0,14 ns | 2,17 / 0,12 ns |
 
 Aún sin probar en las placas: se agradecen los informes. Los `.rbf` están en `releases/`.
 
@@ -125,6 +126,8 @@ El LED se enciende mientras se carga un fichero o cuando el ordenador enciende s
 
 ## Cambios respecto al core de Calypso
 
+- Escritura segura en la SD (`rtl/user_io_sd.v`): ninguna escritura va a una unidad sin imagen, y la que esté esperando al
+  cambiar de disco no se hace en el nuevo.
 - Top de placa (`rtl/aquarius_mist_top.sv`) para las cuatro placas, elegida con una macro en
   cada `.qsf`: reloj de 27 o 50 MHz, VGA de 6 u 8 bits, audio sigma-delta o I2S, HDMI.
 - El reloj de 57,27 MHz sale exacto tanto de 27 MHz (70/33) como de 50 MHz (63/55).

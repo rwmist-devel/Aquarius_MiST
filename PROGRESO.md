@@ -33,3 +33,18 @@ mist-modules@d239442.
   daban imagen; la imagen queda además mejor centrada. Afecta a VGA y HDMI.
 - Compila y cumple en las 4 placas: MiST 7.856 LE, setup 1,61 / hold 0,15 ns; SiDi 7.906,
   1,21 / 0,14; SiDi128 9.227, 0,99 / 0,14; Poseidon 7.967, 1,59 / 0,04. RBF 20261222.
+
+## 31/12/2026: escrituras en la SD
+- rtl/user_io_sd.v (el de SharpMZ800_MiST): fija la imagen y el bloque 3 relojes antes de dar la orden al ARM, convierte en
+  lectura una escritura a una unidad sin fichero (el firmware escribiría en la propia tarjeta si es la 0) y anula la que
+  esté esperando si cambia el disco.
+- quickdisk.sv (el de SharpMZ800_MiST): lo mismo para el Quick Disk.
+- El sd_mux de este core tenía la misma carrera que el del MZ-800 (0,3 ns en Poseidon y 0,5 en SiDi128).
+- Sin simular aquí: el Quick Disk y user_io_sd.v están probados en el MZ-800 (sim/sd.sh de SharpMZ800_MiST).
+- Compilación (31/12, Quartus 17.0.2; MiST con 13.1.4):
+
+| | MiST | SiDi | SiDi128 | Poseidon |
+|---|---|---|---|---|
+| Elementos lógicos | 7.948 (32 %) | 7.968 (36 %) | 9.283 (8 %) | 8.014 (5 %) |
+| Bloques de memoria M9K | 33 de 66 | 33 de 66 | 52 de 432 | 33 de 720 |
+| Peor setup / hold | 1,32 / 0,12 ns | 1,16 / 0,11 ns | 1,08 / 0,14 ns | 2,17 / 0,12 ns |

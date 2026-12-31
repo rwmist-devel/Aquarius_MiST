@@ -37,8 +37,9 @@ Compiles and meets timing on the four boards (MiST with Quartus 13.1, the others
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Logic elements | 7,856 (32 %) | 7,906 (35 %) | 9,227 (8 %) | 7,967 (5 %) |
-| Worst setup / hold | 1.61 / 0.15 ns | 1.21 / 0.14 ns | 0.99 / 0.14 ns | 1.59 / 0.04 ns |
+| Logic elements | 7,948 (32 %) | 7,968 (36 %) | 9,283 (8 %) | 8,014 (5 %) |
+| M9K memory blocks | 33 of 66 | 33 of 66 | 52 of 432 | 33 of 720 |
+| Worst setup / hold | 1.32 / 0.12 ns | 1.16 / 0.11 ns | 1.08 / 0.14 ns | 2.17 / 0.12 ns |
 
 Not tested on the boards yet: reports are welcome. The `.rbf` files are in `releases/`.
 
@@ -125,6 +126,8 @@ The LED lights while a file loads or when the computer turns on its own LED.
 
 ## Changes from the Calypso core
 
+- Safe writes to the SD card (`rtl/user_io_sd.v`): no write goes to a drive without an image, and one that was waiting when
+  you change the disk is not done in the new one.
 - Board top (`rtl/aquarius_mist_top.sv`) for the four boards, chosen with a macro in each
   `.qsf`: 27 or 50 MHz clock, 6 or 8 bit VGA, sigma-delta or I2S audio, HDMI.
 - The clock of 57.27 MHz is exact from both 27 MHz (70/33) and 50 MHz (63/55).
