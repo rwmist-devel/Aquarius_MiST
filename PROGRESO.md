@@ -48,3 +48,16 @@ mist-modules@d239442.
 | Elementos lógicos | 7.948 (32 %) | 7.968 (36 %) | 9.283 (8 %) | 8.014 (5 %) |
 | Bloques de memoria M9K | 33 de 66 | 33 de 66 | 52 de 432 | 33 de 720 |
 | Peor setup / hold | 1,32 / 0,12 ns | 1,16 / 0,11 ns | 1,08 / 0,14 ns | 2,17 / 0,12 ns |
+
+## 2/1/2027: user_io_sd.v, montaje justo antes de la escritura
+- `rtl/user_io_sd.v` pasa a ser el mismo que el de los demás cores (QX10_MiST, 1/1/2027): anula también una escritura pedida
+  en los tres relojes que siguen al montaje de otro disco, antes de que el core pueda saberlo. Es un caso muy improbable.
+- Sin prueba propia de la SD en este repositorio: el módulo está probado en los demás cores (`sim/sd/` de QX10_MiST).
+
+- Compilación (2/1/2027, Quartus 17.0.2; MiST con 13.1.4):
+
+| | MiST | SiDi | SiDi128 | Poseidon |
+|---|---|---|---|---|
+| Elementos lógicos | 7.950 (32 %) | 7.987 (36 %) | 9.307 (8 %) | 8.028 (5 %) |
+| Bloques de memoria M9K | 33 de 66 | 33 de 66 | 52 de 432 | 33 de 720 |
+| Peor setup / hold | 1,64 / 0,12 ns | 1,03 / 0,14 ns | 0,95 / 0,14 ns | 1,86 / 0,09 ns |

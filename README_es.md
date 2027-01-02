@@ -38,9 +38,9 @@ Compila y cumple tiempos en las cuatro placas (MiST con Quartus 13.1, las demás
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Elementos lógicos | 7.948 (32 %) | 7.968 (36 %) | 9.283 (8 %) | 8.014 (5 %) |
+| Elementos lógicos | 7.950 (32 %) | 7.987 (36 %) | 9.307 (8 %) | 8.028 (5 %) |
 | Bloques de memoria M9K | 33 de 66 | 33 de 66 | 52 de 432 | 33 de 720 |
-| Peor setup / hold | 1,32 / 0,12 ns | 1,16 / 0,11 ns | 1,08 / 0,14 ns | 2,17 / 0,12 ns |
+| Peor setup / hold | 1,64 / 0,12 ns | 1,03 / 0,14 ns | 0,95 / 0,14 ns | 1,86 / 0,09 ns |
 
 Aún sin probar en las placas: se agradecen los informes. Los `.rbf` están en `releases/`.
 

@@ -37,9 +37,9 @@ Compiles and meets timing on the four boards (MiST with Quartus 13.1, the others
 
 | | MiST | SiDi | SiDi128 | Poseidon |
 |---|---|---|---|---|
-| Logic elements | 7,948 (32 %) | 7,968 (36 %) | 9,283 (8 %) | 8,014 (5 %) |
+| Logic elements | 7,950 (32 %) | 7,987 (36 %) | 9,307 (8 %) | 8,028 (5 %) |
 | M9K memory blocks | 33 of 66 | 33 of 66 | 52 of 432 | 33 of 720 |
-| Worst setup / hold | 1.32 / 0.12 ns | 1.16 / 0.11 ns | 1.08 / 0.14 ns | 2.17 / 0.12 ns |
+| Worst setup / hold | 1.64 / 0.12 ns | 1.03 / 0.14 ns | 0.95 / 0.14 ns | 1.86 / 0.09 ns |
 
 Not tested on the boards yet: reports are welcome. The `.rbf` files are in `releases/`.
 
